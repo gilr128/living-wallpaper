@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shire wallpaper - M0 spike</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+  canvas { display: block; }
+  #overlay {
+    position: fixed; top: 24px; right: 24px; z-index: 10; max-width: 46vw;
+    padding: 12px 16px; border-radius: 8px; white-space: pre-wrap;
+    font: 13px/1.45 Consolas, "Cascadia Mono", monospace;
+    color: #e8f0e8; background: rgba(0, 0, 0, 0.72); pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="overlay">Starting...</div>
+<script src="js/pixi.min.js"></script>
+<script src="js/layers-data.js"></script>
+<script src="js/spike.js"></script>
+</body>
+</html>

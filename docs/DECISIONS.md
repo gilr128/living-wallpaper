@@ -1,0 +1,15 @@
+# Decision log
+
+| # | Date | Decision | Reason |
+|---|---|---|---|
+| D1 | 2026-12-20 | Build from scratch; living-wallpaper (adnaanaeem, MIT) is a reference only | It is monolithic Canvas 2D with no asset system or shaders |
+| D2 | 2026-12-20 | Host in Lively Wallpaper (web wallpaper, WebView2) | No custom desktop-attachment code to break on Windows updates |
+| D3 | 2026-12-20 | Render with PixiJS v8 on WebGL2 (WebGPU optional, untested) | GPU efficiency + shaders; WebGL2 assumed more predictable on integrated GPUs |
+| D4 | 2026-12-20 | Relight with shaders: one neutral-daylight painting per layer + masks | Avoids ~80 painted variants per layer |
+| D5 | 2026-12-20 | Scene defined in data (scene.json) | Art can be swapped without code changes |
+| D6 | 2026-12-20 | Weather source switchable: real location or Alpine weather twin | Central Israel rarely shows snow or fog |
+| D7 | 2026-12-20 | Location: Jerusalem (31.77 N, 35.21 E) | Gil's choice |
+| D8 | 2026-12-20 | Per-monitor on/off and quality settings | Monitor setup not fixed (laptop + up to 2 external) |
+| D9 | 2026-12-20 | Art comes from one master painting, later cut into layers | Independently generated layers won't line up |
+| D10 | 2026-12-20 | Texture loading has three routes: fetch, `<img>`, embedded data URLs | On file:// pages Chromium blocks images from WebGL as cross-origin; M0 shows which route Lively needs |
+| D11 | 2026-12-21 | Repo: `gilr128/living-wallpaper`, public | Gil's choice. With no licence file it stays all rights reserved; Jerusalem is only a default setting |
