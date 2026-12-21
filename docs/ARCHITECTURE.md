@@ -44,16 +44,22 @@ src/
   render/lighting.js   state -> sky colours, grade (tint/exposure/saturation), window glow (pure, tested)
   render/gradeFilter.js  GLSL colour grade (ColorMatrix fallback on WebGPU)
   render/loader.js     texture loading: fetch, <img>, embedded data URL
-  render/swayFilter.js GLSL wind sway, pinned at the bottom
+  render/swayFilter.js GLSL wind sway (pinned at the bottom for trees, even for grass)
+  render/flowFilter.js GLSL flowing water: scrolling noise distortion + glints
   layers/sky.js        gradient, stars, sun, moon with real phase
   layers/clouds.js     placeholder clouds + overcast deck, wind drift
-  layers/scene.js      scene.json layers: image, sway (wind), snow (light/full stage), emissive (windows)
+  layers/scene.js      scene.json layers: image, sway, flow (water), snow (light/full), slot, emissive
+  layers/life.js       farm animals (pose sprites) and chimney smoke, in the scene's life slot
+  layers/birds.js      occasional flocks in fair daytime weather
+  sim/animals.js       animal behaviour: poses, walks, meadow bounds, resting at night and in bad weather
+  sim/smoke.js         smoke rule: below 15 C, more when colder
+  sim/geometry.js      point-in-polygon, bounds, seeded random
   layers/weatherFx.js  rain, snow, valley fog + drifting fog banks, lightning
   platform/properties.js  every Lively setting (generates LivelyProperties.json)
   platform/lively.js   Lively hooks: settings, pause
   debug/overlay.js     debug overlay
 scenes/shire-valley/
-  scene.json           canvas, horizon, view direction, layers, anchors
+  scene.json           canvas, horizon, view direction, layers, anchors (chimney), meadow polygon, animal scale
   assets/test/         M1 test art (tools/make_m1_test_art.py); final/ arrives in M5
 lively/                LivelyInfo.json, thumbnail
 tests/                 Vitest unit tests

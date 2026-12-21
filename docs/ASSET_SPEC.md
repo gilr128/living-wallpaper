@@ -21,7 +21,10 @@ The selected reference replaces the original village/mill composition with one r
 - `image`: static painted layer (full canvas, or cropped with an `x`, `y` offset).
 - `sway`: vegetation moved by the wind, pinned at its bottom edge. Deliver trees and the grass strip as separate sprites so only they move.
 - `snow`: the build derives two overlay stages (light dusting, full cover) from each layer's grayscale snow mask. Paint the mask as "how readily snow settles here" (white = first to whiten: upward-facing grass, roofs, rock ledges; black = never: water, walls, undersides).
+- `flow`: the stream surface on its own layer, plus its flow direction (`dir` in scene.json; a painted flow map can come later).
+- `slot`: where code-driven layers (animals, smoke) sit in the depth order.
 - `emissive`: window glow mask, added on top at dusk.
+- Animal pose sprites (D16): per animal, `stand`, `graze` and `lie`, facing right, feet at the bottom centre, same lighting as the painting. The engine mirrors, scales and crossfades them.
 
 ## Layers
 

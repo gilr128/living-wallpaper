@@ -18,6 +18,19 @@
       "file": "assets/test/terrain.webp"
     },
     {
+      "id": "water",
+      "file": "assets/test/water_flow.webp",
+      "type": "flow",
+      "amp": 2.0,
+      "speed": 0.35,
+      "dir": [
+        0.25,
+        1.0
+      ],
+      "x": 502,
+      "y": 1057
+    },
+    {
       "id": "oak",
       "file": "assets/test/oak_sway.webp",
       "type": "sway",
@@ -25,18 +38,8 @@
       "freq": 0.9,
       "wave": 0.004,
       "x": 1103,
-      "y": 537
-    },
-    {
-      "id": "grass",
-      "file": "assets/test/grass_sway.webp",
-      "type": "sway",
-      "amp": 1.4,
-      "freq": 1.8,
-      "wave": 0.025,
-      "snowDamp": true,
-      "x": 0,
-      "y": 1224
+      "y": 537,
+      "pin": "bottom"
     },
     {
       "id": "snow-light",
@@ -51,6 +54,22 @@
       "stage": "full"
     },
     {
+      "id": "life",
+      "type": "slot"
+    },
+    {
+      "id": "grass",
+      "file": "assets/test/grass_sway.webp",
+      "type": "sway",
+      "amp": 0.5,
+      "freq": 2.2,
+      "wave": 0.06,
+      "snowDamp": true,
+      "x": 0,
+      "y": 1224,
+      "pin": "none"
+    },
+    {
       "id": "windows",
       "file": "assets/test/window_mask.webp",
       "type": "emissive",
@@ -62,5 +81,56 @@
       665,
       672
     ]
-  }
+  },
+  "meadow": [
+    [
+      1232,
+      1060
+    ],
+    [
+      1937,
+      1014
+    ],
+    [
+      2642,
+      991
+    ],
+    [
+      2665,
+      1282
+    ],
+    [
+      2044,
+      1305
+    ],
+    [
+      1661,
+      1251
+    ],
+    [
+      1293,
+      1144
+    ]
+  ],
+  "meadowExclude": [
+    [
+      [
+        1623,
+        991
+      ],
+      [
+        1776,
+        991
+      ],
+      [
+        1776,
+        1067
+      ],
+      [
+        1623,
+        1067
+      ]
+    ]
+  ],
+  "animalScale": 1.45
 }

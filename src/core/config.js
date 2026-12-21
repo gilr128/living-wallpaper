@@ -17,6 +17,8 @@ export function createConfig() {
     weatherOverride: 'live',
     seasonOverride: 'auto',
     snowOverride: 'auto',           // 'auto' | number 0..1
+    wildlife: true,                 // farm animals and birds
+    smoke: 'auto',                  // chimney smoke: 'auto' (below 15 C) | 'on' | 'off'
     overlay: false,
     renderer: 'webgl',
   };
@@ -37,6 +39,8 @@ export function applyUrlParams(config, search) {
   if (q.has('season')) config.seasonOverride = q.get('season');
   if (q.has('snowcover')) config.snowOverride = Number(q.get('snowcover'));
   if (q.has('source')) config.weatherSource = q.get('source');
+  if (q.has('wildlife')) config.wildlife = q.get('wildlife') !== '0';
+  if (q.has('smoke')) config.smoke = q.get('smoke');
   if (q.has('overlay')) config.overlay = q.get('overlay') !== '0';
   if (q.has('renderer')) config.renderer = q.get('renderer');
   if (q.has('lat')) config.location.lat = Number(q.get('lat'));

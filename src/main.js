@@ -11,6 +11,8 @@ import { SkyLayer } from './layers/sky.js';
 import { CloudLayer } from './layers/clouds.js';
 import { SceneLayer } from './layers/scene.js';
 import { WeatherFxLayer } from './layers/weatherFx.js';
+import { LifeLayer } from './layers/life.js';
+import { BirdLayer } from './layers/birds.js';
 import { installLively } from './platform/lively.js';
 import { Overlay } from './debug/overlay.js';
 
@@ -51,7 +53,7 @@ async function boot() {
   });
   document.body.appendChild(app.canvas);
 
-  // layers, back to front: sky (with sun, moon, stars) -> clouds -> painted scene -> weather effects
+  // layers, back to front: sky (sun, moon, stars) -> clouds -> birds -> painted scene (incl. animals, smoke) -> weather
   const root = new Container();
   app.stage.addChild(root);
   const sky = new SkyLayer(scene);
@@ -59,7 +61,10 @@ async function boot() {
   const painted = new SceneLayer(scene, 'scenes/shire-valley');
   await painted.load(app.renderer.name);
   const fx = new WeatherFxLayer(scene, app.renderer, QUALITY_PARTICLES.high);
-  root.addChild(sky.view, clouds.view, painted.view, fx.view);
+  const life = new LifeLayer(scene, app.renderer);
+  painted.slots.life.addChild(life.view);             // graded with the painting, behind the foreground grass
+  const birds = new BirdLayer(scene);
+  root.addChild(sky.view, clouds.view, birds.view, painted.view, fx.view);
 
   // cover-fit the visible 2560x1440 area, centred
   const layout = () => {
@@ -100,7 +105,10 @@ async function boot() {
     const light = computeLighting(world.astro, world.shown, flash, { wetness: world.wetness });
     sky.update(world, light);
     clouds.update(world, light, dt, config.animation);
-    painted.update(world, light, t, config.animation);
+    painted.update(world, light, t, config.animation, dt);
+    const lifeOpts = { animation: config.animation, wildlife: config.wildlife, smokeMode: config.smoke };
+    life.update(world, dt, t, lifeOpts);
+    birds.update(world, dt, t, lifeOpts);
     fx.update(world, light, dt, config.animation, t);
     frames++;
     if (t * 1000 - fpsT0 >= 1000) { fps = (frames * 1000) / (t * 1000 - fpsT0); frames = 0; fpsT0 = t * 1000; }
@@ -108,13 +116,13 @@ async function boot() {
 
   // overlay keeps updating while rendering is paused
   setInterval(() => overlay.update({
-    config, world, weather, fps, lively, rendererName: app.renderer.name,
+    config, world, weather, fps, lively, life, rendererName: app.renderer.name,
     paused: !app.ticker.started,
   }), 1000);
 
   installDevKeys(config, onConfigChange);
   applyPause();
-  window.__lw = { app, config, world, weather };      // for debugging in a browser console
+  window.__lw = { app, config, world, weather, life, birds, painted };      // for debugging in a browser console
 }
 
 // Browser testing shortcuts (Lively does not pass keyboard input by default).

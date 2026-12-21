@@ -157,3 +157,37 @@ prev = prev * (1 - full_a[..., None]) + np.array([255, 120, 0], np.float32) * fu
 cv2.imwrite("/tmp/snow_preview.jpg", cv2.resize(prev.clip(0, 255).astype(np.uint8), (835, 470)))
 for p in sorted(out.glob("*.webp")):
     print(p.name, p.stat().st_size // 1024, "KB")
+
+# ---------------------------------------------------------------------------------------------
+# M3 test art: the stream surface as its own layer (for the flow shader).
+# Stream polygon (reference px) limits the area; colour separates water (cool, or bright foam)
+# from the grey-brown rocks. Production water mask + flow map are painted in M5.
+# ---------------------------------------------------------------------------------------------
+stream = np.zeros((h, w), np.float32)
+poly = [(600, 655), (700, 650), (780, 690), (800, 740), (900, 790), (1050, 840), (1300, 880), (1670, 905),
+        (1670, 941), (300, 941), (250, 880), (225, 800), (300, 745), (450, 722), (540, 698)]
+cv2.fillPoly(stream, [np.array(poly, np.int32)], 1.0)
+b_, g_, r_ = [ref[..., i].astype(np.float32) for i in range(3)]
+# inside the stream polygon everything is water except grass and the warm grey rocks
+# (shaded water reflects the banks, so it is not reliably blue)
+warm_rock = ((r_ - b_ > 3) & (S_ < 0.4) & (V_ > 0.3)).astype(np.float32)
+water = stream * (1 - green) * (1 - warm_rock)
+water = cv2.morphologyEx(water, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+water = cv2.morphologyEx(water, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+water = cv2.GaussianBlur(water, (0, 0), 1.5)
+a_c = to_canvas((water * 255).clip(0, 255).astype(np.uint8), cv2.INTER_LINEAR)
+ys, xs = np.nonzero(a_c > 2)
+x0, y0 = max(0, xs.min() - 12), max(0, ys.min() - 12)
+x1, y1 = min(REF_W, xs.max() + 13), min(REF_H, ys.max() + 13)
+img = cv2.cvtColor(rgb, cv2.COLOR_BGR2BGRA)
+img[:, :, 3] = a_c
+cv2.imwrite(str(out / "water_flow.webp"), img[y0:y1, x0:x1], [cv2.IMWRITE_WEBP_QUALITY, 85])
+print(f"water_flow: offset ({x0}, {y0}) size {x1 - x0}x{y1 - y0}")
+if scene:
+    for layer in scene["layers"]:
+        if layer["file"].endswith("water_flow.webp"):
+            layer["x"], layer["y"] = int(x0), int(y0)
+    scene_path.write_text(json.dumps(scene, indent=2) + "\n")
+prev = ref.copy().astype(np.float32)
+prev = prev * (1 - water[..., None]) + np.array([255, 0, 255], np.float32) * water[..., None]
+cv2.imwrite("/tmp/water_preview.jpg", cv2.resize(prev.clip(0, 255).astype(np.uint8)[560:941, 200:1670], (1100, 285)))

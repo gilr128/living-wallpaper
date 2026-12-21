@@ -2,12 +2,24 @@
 
 Newest first.
 
+## 2026-12-21 (M3: living details)
+
+- **Correction to the M2 entry:** in v0.2.0 the sway shader failed to compile ("Could not initialize shader": `uInputSize` was declared in both shader stages at different default precisions). The oak and grass never moved; the motion I measured then was the drifting fog. Fixed here by computing pixel position and texel size in the vertex shader. Verified with isolated frame differences: everything frozen = 0 px changed; sway only = canopy and grass change; flow only = the stream changes; no shader errors in the console.
+- River: a `flow` layer type and shader (two scrolling value-noise layers along the flow direction, plus daylight glints). Test water layer cut from the reference (stream polygon, minus grass and warm rock).
+- Grass sway changed to an even, small shimmer (`pin: none`). Pinning a whole meadow at its bottom edge made the far field ripple like a carpet. Trees stay pinned at the bottom.
+- Chimney smoke in the wallpaper (D14): only below 15 °C (Lively setting: below 15 °C / always / never), more when colder, fades over ~20 s, drifts and flattens with the wind, anchored at `anchors.chimney`.
+- Farm animals (D13, D16), logic in src/sim/animals.js (tested): cow, three sheep, hen; poses stand / graze / lie with crossfades; short slow walks whose whole path stays in the meadow and out of the oak trunk; no overlaps; perspective scale; y-sorting; head-dip while grazing; they lie down at night, in heavy rain, snowfall and storms. Placeholder shapes until M5. The test art still has the painted animals in it, so for now each one appears twice.
+- Birds: small flocks every 1.5–5 min in fair daytime weather, flapping and gliding.
+- Scene format: a `slot` layer type places code-driven layers in the painting's order (animals sit behind the foreground grass and above the snow; grass fades out under snow so the snow shows).
+- The test found and fixed a bug: animals could walk straight through the oak trunk (only the end point was checked).
+- 30 unit tests pass. Version 0.3.0.
+
 ## 2026-12-21 (M2: weather depth)
 
 - CI: `.github/workflows/build.yml` installs, tests and packages on every push. The Lively zip is attached to each run (Actions tab), and `v*` tags publish a Release. Gil no longer needs Node.js to get a build.
 - Ground model (src/sources/surface.js, tested): snow cover builds while snow falls at or below +1 °C (full after ~5 cm) and melts at 4% per degree-hour plus rain-on-snow. Wetness rises in rain within ~10 min and dries in ~2 h (faster when warm). Saved every minute; discarded if older than 3 days.
 - Snow on the ground: two overlay stages (light dusting, full cover) faded by the cover value. Test masks come from vegetation, roof and rock detection on the reference; the oak is excluded until its winter variant (M4).
-- Wind on vegetation: GLSL sway shader pinned at the bottom, with amplitude from wind + slow gusts (Open-Meteo `wind_gusts_10m`). Grass stiffens under snow. Test layers: the oak canopy and the foreground grass, cropped so the shader runs only where things move. Verified with frame differences: oak and grass move, mountains are pixel-identical.
+- Wind on vegetation: GLSL sway shader pinned at the bottom, with amplitude from wind + slow gusts (Open-Meteo `wind_gusts_10m`). Grass stiffens under snow. Test layers: the oak canopy and the foreground grass, cropped so the shader runs only where things move. (The verification claim made here was wrong: the shader did not compile in v0.2.0. See the M3 entry.)
 - Fog: drifting, horizontally tileable fog banks that move with the wind, over the existing valley fog.
 - Wet look: wet ground is slightly darker and more saturated.
 - Settings: "Snow on the ground" override (from weather / none / light / full); URL `snowcover=0..1`.

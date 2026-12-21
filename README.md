@@ -7,7 +7,7 @@ A living desktop wallpaper for Windows 11: a painterly pastoral valley (Tolkien-
 that follows the real time of day, sun and moon, live weather and the seasons. It runs inside
 [Lively Wallpaper](https://github.com/rocksdanister/lively) and is rendered with [PixiJS](https://pixijs.com) (WebGL2).
 
-**Status:** M2 (weather depth) on test art cut from the approved reference: real sun, moon, lunar phase, sky, lighting, window lights, live weather (rain, snow, fog, storms, clouds, gusts), snow cover that builds and melts, wet ground, wind-moved oak and grass, Lively settings and a debug overlay. M0 laptop measurements are still pending. See [docs/PROGRESS_LOG.md](docs/PROGRESS_LOG.md).
+**Status:** M3 (living details) on test art cut from the approved reference: real sun, moon, lunar phase, sky, lighting, window lights, live weather (rain, snow, fog, storms, clouds, gusts), snow cover that builds and melts, wet ground, wind-moved oak and grass, flowing stream, chimney smoke below 15 °C, farm animals (placeholder shapes) that graze, wander and lie down at night, occasional birds, Lively settings and a debug overlay. M0 laptop measurements are still pending. See [docs/PROGRESS_LOG.md](docs/PROGRESS_LOG.md).
 See [docs/PROGRESS_LOG.md](docs/PROGRESS_LOG.md).
 
 ## How it works (one paragraph)
@@ -25,7 +25,7 @@ Get the zip from the latest run under the repo's **Actions** tab (artifact "Livi
 1. Install Lively Wallpaper 2.2 or newer (Microsoft Store or GitHub).
 2. Drag `LivingWallpaper-<version>.zip` onto the Lively window.
 3. Customise it in Lively: location, weather source (your location or the Alpine twin), FPS, quality, and the test
-   overrides (time-lapse, weather, season, snow on the ground, debug overlay).
+   overrides (time-lapse, weather, season, snow on the ground, debug overlay), farm animals and birds on/off, chimney smoke rule.
 
 ## Develop
 
@@ -39,7 +39,7 @@ npm run package    # build + dist-zip/LivingWallpaper-<version>.zip for Lively
 ```
 
 URL options in a browser: `hour=6.5`, `time=lapse&speed=600`, `weather=clear|partly|overcast|rain|heavyRain|snow|fog|storm`,
-`season=spring|summer|autumn|winter`, `snowcover=0..1`, `source=alpine`, `lat=..&lon=..`, `fps`, `quality=high|medium|low`, `overlay=1`.
+`season=spring|summer|autumn|winter`, `snowcover=0..1`, `smoke=auto|on|off`, `wildlife=0|1`, `source=alpine`, `lat=..&lon=..`, `fps`, `quality=high|medium|low`, `overlay=1`.
 
 ## Try the M0 spike
 

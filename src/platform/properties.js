@@ -30,6 +30,11 @@ export const PROPERTIES = [
   { key: 'animation', type: 'slider', text: 'Animation intensity (%)', value: 100, min: 0, max: 100, step: 10,
     apply: (c, v) => { c.animation = Math.max(0, Math.min(1, Number(v) / 100)); } },
 
+  { key: 'wildlife', type: 'checkbox', text: 'Farm animals and birds', value: true,
+    apply: (c, v) => { c.wildlife = !!v; } },
+  { key: 'smoke', type: 'dropdown', text: 'Chimney smoke', value: 0, items: ['When below 15 °C', 'Always', 'Never'],
+    apply: (c, v) => { c.smoke = ['auto', 'on', 'off'][v] ?? 'auto'; } },
+
   { key: 'testLabel', type: 'label', value: 'Testing overrides' },
   { key: 'timeMode', type: 'dropdown', text: 'Time', value: 0,
     items: ['Live clock', 'Fixed hour (slider below)', 'Time-lapse 60x', 'Time-lapse 600x', 'Time-lapse 3600x'],
