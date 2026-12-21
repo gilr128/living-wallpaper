@@ -29,5 +29,7 @@ without asking Gil.
   Chimney smoke is procedural only below 15 °C. See decisions D12–D14 and the updated art brief.
 - Every art layer uses the shared 2816×1584 canvas (2560×1440 visible). Masks are grayscale, same canvas, white = effect.
 - Keep code modular: sources → world state → renderer. The renderer reads state only.
+- New user settings go in src/platform/properties.js only; LivelyProperties.json is generated from it.
+- Run `npm test` before committing; update PROGRESS_LOG.md.
 - Units: SI. Times: local (Asia/Jerusalem).
 - Record every change in PROGRESS_LOG.md and every decision in DECISIONS.md.

@@ -1,0 +1,22 @@
+{
+  "name": "living-wallpaper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Living Shire-valley desktop wallpaper for Lively (Windows 11): real sun, moon, weather and seasons.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "package": "vite build && node tools/package_lively.mjs"
+  },
+  "dependencies": {
+    "pixi.js": "8.24.0",
+    "suncalc": "1.9.0"
+  },
+  "devDependencies": {
+    "fflate": "^0.8.2",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}

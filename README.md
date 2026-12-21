@@ -7,7 +7,7 @@ A living desktop wallpaper for Windows 11: a painterly pastoral valley (Tolkien-
 that follows the real time of day, sun and moon, live weather and the seasons. It runs inside
 [Lively Wallpaper](https://github.com/rocksdanister/lively) and is rendered with [PixiJS](https://pixijs.com) (WebGL2).
 
-**Status:** M0, the feasibility spike, running on the approved cottage reference (`art/reference/`). Architecture approved 2026-12-20. Nothing user-facing yet.
+**Status:** M1 scaffold running on test art cut from the approved reference: real sun, moon, lunar phase, sky, lighting, window lights, live weather (rain, snow, fog, storms, clouds), Lively settings and a debug overlay. M0 laptop measurements are still pending. See [docs/PROGRESS_LOG.md](docs/PROGRESS_LOG.md).
 See [docs/PROGRESS_LOG.md](docs/PROGRESS_LOG.md).
 
 ## How it works (one paragraph)
@@ -16,6 +16,27 @@ Data flows one way: **sources** (clock, Open-Meteo weather, Lively settings) →
 lunar phase, smoothed weather, season, snow cover) → **renderer** (layered painted images, relit by shaders).
 Each art layer is painted once in neutral daylight. Time, weather and season are applied in code through grayscale
 masks, so art can be replaced without touching code. Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Install the wallpaper (M1 build)
+
+1. Install Lively Wallpaper 2.2 or newer (Microsoft Store or GitHub).
+2. Drag `LivingWallpaper-<version>.zip` (from `npm run package`, or the one sent in chat) onto the Lively window.
+3. Customise it in Lively: location, weather source (your location or the Alpine twin), FPS, quality, and the test
+   overrides (time-lapse, weather, season, debug overlay).
+
+## Develop
+
+Requires Node.js 20 or newer.
+
+```
+npm install
+npm run dev        # http://localhost:5173/?overlay=1  (keys: L time-lapse, W weather, S season, O overlay)
+npm test           # unit tests: astronomy, seasons, weather, lighting, settings
+npm run package    # build + dist-zip/LivingWallpaper-<version>.zip for Lively
+```
+
+URL options in a browser: `hour=6.5`, `time=lapse&speed=600`, `weather=clear|partly|overcast|rain|heavyRain|snow|fog|storm`,
+`season=spring|summer|autumn|winter`, `source=alpine`, `lat=..&lon=..`, `fps`, `quality=high|medium|low`, `overlay=1`.
 
 ## Try the M0 spike
 
@@ -32,11 +53,14 @@ To open it in a desktop browser instead: serve the folder (`python3 -m http.serv
 ## Repository layout
 
 ```
-docs/            architecture, decisions, asset spec, art brief, progress log, AI handoff
-spikes/m0/       throwaway feasibility test (Lively package, placeholder art)
+src/             the wallpaper (core, sources, render, layers, platform, debug)
+scenes/          scene definition (scene.json) and its assets; assets/test/ is M1 test art
+lively/          LivelyInfo.json and thumbnail (LivelyProperties.json is generated from src/platform/properties.js)
+tests/           unit tests (Vitest)
+docs/            architecture, decisions, asset spec, art brief, reference review, progress log, AI handoff
+spikes/m0/       throwaway feasibility test (Lively package)
 art/reference/   approved master reference painting (style and placement only)
 tools/           test-layer cutter, placeholder generator, layer embedder, zip builder
-src/, scenes/    arrive in M1 (see docs/ARCHITECTURE.md for the planned structure)
 ```
 
 ## Working with AI assistants
@@ -46,6 +70,6 @@ This project is built with Claude (code) and ChatGPT (art). Start any new AI ses
 
 ## Credits and licences
 
-- PixiJS: MIT licence (`spikes/m0/lively/js/PIXI-LICENSE.txt`).
+- PixiJS: MIT licence. SunCalc: BSD-2-Clause licence.
 - Weather data by [Open-Meteo.com](https://open-meteo.com), CC BY 4.0. The free API is for non-commercial use only.
 - This project's own licence is not chosen yet.

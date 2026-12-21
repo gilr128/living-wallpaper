@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 2026-12-21 (M1 scaffold)
+
+- Gil decided D15 (neutralise painted light in M5) and D16 (animal poses + procedural motion). Also recorded D17–D19.
+- M1 scaffold built (src/, tests/, vite.config.js): real sun and moon (SunCalc), lunar phase drawn, procedural sky gradient and stars behind the painted mountains, colour grade for dawn, day, dusk, night and overcast, cottage windows glowing from dusk, Open-Meteo weather (current + hourly lean, 15-min refresh, cache, back-off, stale data relaxing to fair), placeholder clouds and overcast deck, rain, snow, fog, lightning with a brightness cap, Lively settings (location, weather source incl. Alpine twin, live-weather toggle, FPS, quality, animation intensity, time / weather / season overrides, overlay), debug overlay, browser test keys, zip packaging.
+- Test art: the reference with the sky cut out plus a window mask (tools/make_m1_test_art.py).
+- Verified: 20 unit tests pass (Jerusalem solstice sunrise 06:36 / sunset 16:41 within 6 min, full moon 13 Jan 2025, seasons, weather mapping/cache/back-off/stale, lighting, settings). The built page runs from file:// in headless Chrome for noon, dusk, night, rain, snow and fog (screenshots checked).
+- **Not verified:** a live Open-Meteo call (the build sandbox blocks the API; mapping is tested with synthetic responses only), performance on real hardware, Lively itself, multiple monitors.
+- Not yet in M1 by design: seasonal visuals (M4), snow cover model and wind on vegetation (M2), smoke and animals in the wallpaper (M3; prototyped in the M0 spike).
+
 ## 2026-12-21
 
 - Claude reviewed the selected reference for layer separation (docs/REFERENCE_REVIEW.md). Verdict: usable as the M5 master. Proposed D15 (keep the painted light, grade only) and D16 (animal poses + procedural motion), both waiting for Gil's approval.

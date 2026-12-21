@@ -10,7 +10,7 @@ Approved 2026-12-20. Full proposal with comparisons and sources: https://claude.
 | Renderer | PixiJS v8, WebGL2 | GPU sprites + custom shaders; far cheaper than Canvas 2D for 10+ full-screen layers |
 | Sun/moon | SunCalc | Positions and lunar phase from latitude/longitude |
 | Weather | Open-Meteo | No API key; current + hourly forecast |
-| Build (from M1) | Node.js + Vite | Bundles to one folder that Lively imports as a zip |
+| Build | Node.js + Vite | One classic script + assets (also embedded) → zip for Lively (D19) |
 
 ## Data flow
 
@@ -29,22 +29,32 @@ Lively settings ─┘     ^                ^
 - Static layers are cached as one texture; only moving parts are redrawn. Default cap 30 fps, 60 optional.
 - Settings live in LivelyProperties.json and are stored per monitor by Lively.
 
-## Planned source layout (M1 onwards)
+## Source layout (M1)
 
 ```
 src/
-  main.js        boot, render loop
-  core/          clock, scheduler, config, world state
-  sources/       weather, astro, season, snow model
-  render/        Pixi setup, layer registry, lighting, shaders/
-  layers/        sky, celestial, clouds, terrain, water, buildings, vegetation, weatherFx, life
-  platform/      lively.js, browser.js
-  debug/         overlay, time scrubber
+  main.js              boot, layer order, frame loop, browser test keys
+  core/config.js       defaults, URL parameters, Alpine twin
+  core/clock.js        live / fixed hour / time-lapse scene time
+  core/worldState.js   astro + season + eased weather: the only thing layers read
+  sources/astro.js     SunCalc: sun/moon position, phase, daylight, twilight
+  sources/season.js    season weights from the date (gradual blends)
+  sources/weather.js   Open-Meteo fetch, cache, back-off, stale relax, forecast lean, presets
+  render/lighting.js   state -> sky colours, grade (tint/exposure/saturation), window glow (pure, tested)
+  render/gradeFilter.js  GLSL colour grade (ColorMatrix fallback on WebGPU)
+  render/loader.js     texture loading: fetch, <img>, embedded data URL
+  layers/sky.js        gradient, stars, sun, moon with real phase
+  layers/clouds.js     placeholder clouds + overcast deck, wind drift
+  layers/scene.js      painted layers from scene.json, graded; emissive window layer
+  layers/weatherFx.js  rain, snow, fog, lightning
+  platform/properties.js  every Lively setting (generates LivelyProperties.json)
+  platform/lively.js   Lively hooks: settings, pause
+  debug/overlay.js     debug overlay
 scenes/shire-valley/
-  scene.json     layer list, positions, masks, animation
-  assets/        placeholder/, final/
-lively/          LivelyInfo.json, LivelyProperties.json
-tests/
+  scene.json           canvas, horizon, view direction, layers, anchors
+  assets/test/         M1 test art (tools/make_m1_test_art.py); final/ arrives in M5
+lively/                LivelyInfo.json, thumbnail
+tests/                 Vitest unit tests
 ```
 
 ## Performance targets (to be confirmed in M0)

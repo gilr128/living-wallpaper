@@ -1,0 +1,16 @@
+{
+  "name": "shire-valley",
+  "note": "M1 test scene: the approved reference with the sky cut out. Production layers replace it in M5.",
+  "canvas": [2816, 1584],
+  "visible": [2560, 1440],
+  "horizonY": 900,
+  "viewAzimuth": 180,
+  "fovDeg": 110,
+  "layers": [
+    { "id": "terrain", "file": "assets/test/terrain.webp" },
+    { "id": "windows", "file": "assets/test/window_mask.webp", "type": "emissive", "color": "#ffb45a" }
+  ],
+  "anchors": {
+    "chimney": [665, 672]
+  }
+}
