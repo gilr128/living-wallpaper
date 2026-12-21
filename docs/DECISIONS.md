@@ -13,3 +13,7 @@
 | D9 | 2026-12-20 | Art comes from one master painting, later cut into layers | Independently generated layers won't line up |
 | D10 | 2026-12-20 | Texture loading has three routes: fetch, `<img>`, embedded data URLs | On file:// pages Chromium blocks images from WebGL as cross-origin; M0 shows which route Lively needs |
 | D11 | 2026-12-21 | Repo: `gilr128/living-wallpaper`, public | Gil's choice. With no licence file it stays all rights reserved; Jerusalem is only a default setting |
+
+| D12 | 2026-12-21 | Selected scene: single left-bank cottage with footpath, nearby dramatic mountain, sharp distant peaks and large oak in opposite meadow; no village or mill in this scene | Gil's approved art direction; retain optional mill support for other scenes |
+| D13 | 2026-12-21 | Independent farm animals (cow, sheep, hen; no pig), variable orientation and autonomous movement constrained to meadow; animals only in reference, not clean plate | Natural living scene; avoids baking animation into artwork |
+| D14 | 2026-12-21 | Chimney smoke is procedural, only below 15 °C outside, wind-driven | Gil's requested weather-dependent effect; never bake into artwork |

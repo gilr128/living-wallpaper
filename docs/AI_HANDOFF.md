@@ -7,8 +7,8 @@ Read this first if you are an AI assistant (Claude, ChatGPT or another) joining 
 Repository: https://github.com/gilr128/living-wallpaper (public).
 
 
-A Windows 11 live wallpaper of a painterly pastoral valley (Tolkien-like countryside + Swiss Alps: mountains, river,
-cottages, watermill). It follows the real time, sun and moon (Jerusalem), live weather (Open-Meteo) and seasons.
+A Windows 11 live wallpaper of a painterly pastoral valley (original pastoral countryside + Swiss Alps: one riverside cottage, path, dramatic mountains,
+central oak, meadow and independently animated farm animals). It follows the real time, sun and moon (Jerusalem), live weather (Open-Meteo) and seasons.
 It runs in Lively Wallpaper and is rendered with PixiJS v8 on WebGL2. It must stay light, because the owner runs SolidWorks.
 
 ## Roles
@@ -26,7 +26,8 @@ without asking Gil.
 ## Rules that matter
 
 - Art: neutral overcast daylight only; no sun, moon, clouds, shadows, lit windows, smoke or text in paintings.
-  The engine adds them.
+  The engine adds them. The art reference may contain animals; the production clean plate may not.
+  Chimney smoke is procedural only below 15 °C. See decisions D12–D14 and the updated art brief.
 - Every art layer uses the shared 2816×1584 canvas (2560×1440 visible). Masks are grayscale, same canvas, white = effect.
 - Keep code modular: sources → world state → renderer. The renderer reads state only.
 - Units: SI. Times: local (Asia/Jerusalem).

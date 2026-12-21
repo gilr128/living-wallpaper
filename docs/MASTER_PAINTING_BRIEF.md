@@ -1,87 +1,36 @@
-# Master-painting brief for ChatGPT (style tests)
+# Master-painting brief — selected cottage scene
 
-Editable copy with a composition sketch: https://claude.ai/artifact/CdQmzzDKK1g2NtScVHa3Xi
+Updated 2026-12-21 after Gil's art-direction iterations with ChatGPT. This supersedes the original village/mill style-test composition; the historical brief is available in Git history. The selected composition is an artistic reference, not yet a production clean plate. Production layers are deferred until M5.
 
-This brief is for style tests only. Generate test paintings of the whole scene and pick one art direction.
-Production layers come in M5 and will be cut from the master you choose.
+## Approved composition
 
-## 1. Leave out (the engine adds these)
+- Wide 16:9 painterly Alpine pastoral meadow, with a winding stream extending from the distant valley into the foreground.
+- One stone-and-timber cottage on the left bank, a chimney, and a clearly visible footpath leading to the house. No village or watermill in this scene.
+- A dramatic nearby mountain rising close behind the cottage; sharp, steep distant snow-capped peaks across the background.
+- One large, impressive spreading oak in the meadow on the right bank, below the peaks in apparent height; retain clear space around it for layering.
+- Farm animals on the meadow: a cow, three sheep and a hen, with varied orientations. No pig. Animals are included in the reference only; separate sprites later.
+- Keep the chosen framing, brushwork, palette and relative positions. Do not redesign the scene while cleaning up the reference.
 
-| Leave out | Why |
-|---|---|
-| Sun, moon, stars | Drawn by code in their real positions |
-| Clouds, mist, fog, rain, falling snow | Separate moving layers driven by live weather |
-| Strong cast shadows, sunbeams, golden-hour or sunset colours | Lighting changes all day |
-| Lit windows, lanterns | Windows light up after sunset through a mask |
-| Chimney smoke, birds, people, animals | Animated separately, or left out |
-| Strong reflections in the river | Reflections are a shader effect |
-| Text, signature, frame, vignette, watermark | Would show on the desktop |
+## Reference and clean plate
 
-## 2. Composition (16:9; x from the left, y from the top, in % of the frame)
+- Reference: the selected scene with animals for scale, placement and style. Remove the chimney smoke now; no smoke is painted into the final source art.
+- Clean plate (M5): matching scene without farm animals, smoke, sun, moon, stars, clouds, fog, precipitation, lit windows, birds, people, strong cast shadows, strong water reflections or text. Inpaint hidden terrain before extracting production layers. Retain the cottage, oak and path.
+- Use soft neutral daytime lighting in production. The chosen reference has directional highlights and shadows; correct them when preparing production layers so relighting is consistent.
+- Production canvas remains 2816×1584 (2560×1440 visible). Preserve composition with overscan; do not stretch the reference. Maintain stable anchor points and a single perspective. See ASSET_SPEC.md.
 
-| Element | Position | Notes |
-|---|---|---|
-| Sky | y 0–38% | Plain, flat, pale blue-grey |
-| Far snow peaks | ridgeline ~y 25–40%, full width | Alpine, hazy blue, snow-capped |
-| Forested foothills | y 40–55%, left and right | Open in the centre |
-| Valley meadows | y 55–88% | Rolling fields, hedgerows, paths |
-| River | from x 50%, y 55% down to the bottom edge at x 55–65% | Narrow far away, wider in front; calm |
-| Watermill | left bank, x 33–41%, y 60–70% | Wheel on the river side, seen from the side, fully visible |
-| Village | x 60–85%, y 54–66% | 5–8 cottages, thatched or slate roofs, chimneys; no round doors |
-| Trees | left x 3–20%, right x 86–98% | Summer green |
-| Foreground | y 88–100% | Grass only |
-| Left edge | x 0–15% | Calm, low contrast (desktop icons) |
+## Dynamic additions (engine, not painting)
 
-If the output isn't 16:9, keep important elements out of the outer 8% of each edge.
+- Chimney smoke when outside temperature is below 15 °C; driven by wind and smoothly faded.
+- Independent animal movement, grazing/pecking, idle and varied facing directions; restrict to meadow navigation areas. No pig.
+- Clouds, sun/moon, weather, seasonal changes, river animation and window lighting remain engine-driven.
 
-## 3. Style and lighting
+## Acceptance checklist for M5
 
-- Soft, even, bright overcast daylight from above; minimal soft shadows.
-- One eye level, slightly above the valley; a single horizon line.
-- Painterly, but not busy. Natural, slightly muted colour.
-- Original design: no film sets and no named living artists' styles.
+- [ ] Visually matches the selected cottage, stream, oak and dramatic mountain composition.
+- [ ] No baked-in dynamic elements in production clean plate.
+- [ ] Neutral daylight and minimal directional shadows; river reflections compatible with shader.
+- [ ] Consistent perspective, clean alpha edges and fully inpainted occluded areas.
+- [ ] Independent oak/tree assets, animal sprites, anchors and meadow navigation metadata.
+- [ ] All layers and masks satisfy ASSET_SPEC.md and fit the common canvas.
 
-## 4. Prompts
-
-Base prompt (paste first):
-
-```
-Create a wide 16:9 landscape painting for a desktop wallpaper.
-
-Scene: a peaceful pastoral valley in summer, an English countryside village meeting the Swiss Alps. Distant snow-capped Alpine peaks across the full width, hazy blue. Forested foothills on the left and right, opening in the centre so the valley recedes into the distance. Gentle green meadows with hedgerows. A calm river enters from the far valley at the centre and winds toward the bottom edge, slightly right of centre, narrow in the distance and wider in front. On the river's left bank, a little left of centre, a small stone-and-timber watermill with its wooden water wheel seen from the side, fully visible. Right of centre, a cluster of 5 to 8 cottages with thatched or slate roofs and chimneys. Clusters of leafy trees at the left and right edges. A strip of grass along the bottom.
-
-Lighting: soft, even, bright overcast daylight from above; minimal soft shadows; no strong cast shadows, no sunbeams, no sunset or golden-hour colours.
-
-Sky: plain, flat, pale blue-grey, with no clouds, no sun, no moon and no stars.
-
-Do not include: smoke, birds, people, animals, lit windows, lanterns, fog, mist, rain, snow falling, strong water reflections, text, signature, border or vignette.
-
-Keep the left 15% of the image calm and low in contrast. Keep important elements away from the outer edges.
-```
-
-Style lines (add one per test):
-
-- A, storybook gouache: `Style: classic storybook illustration in gouache, soft edges, gentle painterly brushwork, warm and inviting.`
-- B, romantic oil landscape: `Style: 19th-century romantic oil landscape painting, rich but natural colour, fine atmospheric depth, visible brushwork.`
-- C, watercolour and ink: `Style: loose watercolour with light ink linework, airy and calm, soft washes, restrained detail.`
-
-Fix-up prompts:
-
-- `Same image, but make the lighting flat and overcast; remove all cast shadows and any warm sunset tones.`
-- `Same image, but replace the sky with a plain flat pale blue-grey sky with no clouds, sun or moon.`
-- `Same image, but make the mill's water wheel fully visible from the side, not hidden by trees or the building.`
-- `Same image, but make the left 15% calmer: lower contrast, less detail.`
-
-## 5. Judging checklist
-
-- [ ] Plain sky (no clouds, sun or moon)
-- [ ] Neutral lighting (no strong shadows, no warm tint)
-- [ ] One horizon line; peaks across the full width
-- [ ] River path clear from the distance to the bottom edge
-- [ ] Mill wheel fully visible, on the river, from the side
-- [ ] Clear gaps between village, mill, trees and mountains (cuttable into layers)
-- [ ] Calm left edge
-- [ ] Works as a thumbnail
-- [ ] Nothing from the leave-out list
-
-Send 1–3 finalists to Claude for a layer-separation check before M5.
+Claude should review the selected reference for layer separation before M5. No final layer extraction or sprite production yet.

@@ -4,6 +4,10 @@ Newest first.
 
 ## 2026-12-21
 
+- Gil selected the revised cottage/stream/oak composition with dramatic nearby and distant mountains, a path and farm animals (cow, sheep, hen; no pig). ChatGPT updated art brief, asset specification, handoff and decisions D12–D14.
+- Smoke must be procedural below 15 °C; remove it from the reference. Reference cleanup and repository image delivery are in progress. Production layer extraction and sprite work remain deferred until M5.
+- M0 performance testing on Gil's laptop remains pending; existing spike and software architecture unchanged.
+
 - Repository published to GitHub as `gilr128/living-wallpaper` (public) (D11).
 
 ## 2026-12-20
