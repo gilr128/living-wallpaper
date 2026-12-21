@@ -13,6 +13,8 @@ Updated 2026-12-21 after Gil's art-direction iterations with ChatGPT. This super
 
 ## Reference and clean plate
 
+[Selected master reference (smoke removed)](../art/reference/alpine-cottage-master-reference.png) — 1670×941 RGB PNG, style and placement reference only. The source is approximately 16:9; the M5 production canvas and overscan remain unchanged.
+
 - Reference: the selected scene with animals for scale, placement and style. Remove the chimney smoke now; no smoke is painted into the final source art.
 - Clean plate (M5): matching scene without farm animals, smoke, sun, moon, stars, clouds, fog, precipitation, lit windows, birds, people, strong cast shadows, strong water reflections or text. Inpaint hidden terrain before extracting production layers. Retain the cottage, oak and path.
 - Use soft neutral daytime lighting in production. The chosen reference has directional highlights and shadows; correct them when preparing production layers so relighting is consistent.
