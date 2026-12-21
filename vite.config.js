@@ -14,9 +14,10 @@ function walk(dir) {
 
 function livelyPackage() {
   let outDir = 'dist';
+  let isBuild = false;
   return {
     name: 'lively-package',
-    configResolved(c) { outDir = c.build.outDir; },
+    configResolved(c) { outDir = c.build.outDir; isBuild = c.command === 'build' && !process.env.VITEST; },
     // dev server: serve an empty assets-data.js (the dev server can fetch files directly)
     configureServer(server) {
       server.middlewares.use('/assets-data.js', (req, res) => {
@@ -31,6 +32,7 @@ function livelyPackage() {
       },
     },
     closeBundle() {
+      if (!isBuild) return;                 // vitest also loads this config: never write files then
       const images = walk(path.join(SCENE_DIR, 'assets')).filter((f) => /\.(webp|png|jpg)$/i.test(f));
       const embedded = {};
       for (const f of images) {
