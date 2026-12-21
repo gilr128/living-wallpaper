@@ -35,4 +35,4 @@ Updated 2026-12-21 after Gil's art-direction iterations with ChatGPT. This super
 - [ ] Independent oak/tree assets, animal sprites, anchors and meadow navigation metadata.
 - [ ] All layers and masks satisfy ASSET_SPEC.md and fit the common canvas.
 
-Claude should review the selected reference for layer separation before M5. No final layer extraction or sprite production yet.
+Claude's layer-separation review: docs/REFERENCE_REVIEW.md (2026-12-21). No final layer extraction or sprite production yet.

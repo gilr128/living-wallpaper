@@ -1,11 +1,90 @@
 {
-  "enabled":     { "type": "checkbox", "value": true, "text": "Render on this monitor" },
-  "fps":         { "type": "dropdown", "value": 1, "text": "Frame-rate cap", "items": ["15", "30", "60", "Uncapped"] },
-  "renderer":    { "type": "dropdown", "value": 0, "text": "Renderer (reloads)", "items": ["WebGL2", "WebGPU"] },
-  "resolution":  { "type": "dropdown", "value": 0, "text": "Render resolution", "items": ["100%", "75%", "50%"] },
-  "layers":      { "type": "slider", "value": 10, "min": 1, "max": 10, "step": 1, "text": "Image layers" },
-  "cacheStatic": { "type": "checkbox", "value": true, "text": "Cache static layers as one texture" },
-  "grade":       { "type": "checkbox", "value": true, "text": "Lighting shader (full-screen pass)" },
-  "particles":   { "type": "dropdown", "value": 1, "text": "Rain particles", "items": ["0", "500", "2000"] },
-  "overlay":     { "type": "checkbox", "value": true, "text": "Show test overlay" }
+  "enabled": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Render on this monitor"
+  },
+  "fps": {
+    "type": "dropdown",
+    "value": 1,
+    "text": "Frame-rate cap",
+    "items": [
+      "15",
+      "30",
+      "60",
+      "Uncapped"
+    ]
+  },
+  "renderer": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Renderer (reloads)",
+    "items": [
+      "WebGL2",
+      "WebGPU"
+    ]
+  },
+  "resolution": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Render resolution",
+    "items": [
+      "100%",
+      "75%",
+      "50%"
+    ]
+  },
+  "layers": {
+    "type": "slider",
+    "value": 10,
+    "min": 1,
+    "max": 10,
+    "step": 1,
+    "text": "Image layers"
+  },
+  "cacheStatic": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Cache static layers as one texture"
+  },
+  "grade": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Lighting shader (full-screen pass)"
+  },
+  "particles": {
+    "type": "dropdown",
+    "value": 1,
+    "text": "Rain particles (load test)",
+    "items": [
+      "0",
+      "500",
+      "2000"
+    ]
+  },
+  "smoke": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Chimney smoke",
+    "items": [
+      "Auto (below 15 °C)",
+      "Always on",
+      "Off"
+    ]
+  },
+  "animals": {
+    "type": "dropdown",
+    "value": 1,
+    "text": "Placeholder animals",
+    "items": [
+      "0",
+      "5",
+      "12"
+    ]
+  },
+  "overlay": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show test overlay"
+  }
 }

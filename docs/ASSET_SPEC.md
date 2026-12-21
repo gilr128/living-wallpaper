@@ -39,7 +39,6 @@ The selected reference replaces the original village/mill composition with one r
 | 17 | Particles | rain streak, 4 snowflakes, smoke puff, mist puff | 16–128 px, alpha | — | code |
 | 18 | Birds | 8-frame wing-flap sheet | 8 × 64×64, alpha | — | code |
 | 19 | Fog band | tileable soft fog strip | 2048×512, alpha, tileable | — | drift |
-
 | 20 | Farm animals | separate cow, sheep and hen sprites; no pig | sprite atlases with alpha, size/frames to be validated before M5 | — | walk, idle, graze/peck |
 | 21 | Meadow navigation | allowed movement areas excluding stream, cottage, rocks and tree trunks; depth/scale and occlusion metadata | scene data/masks, exact format to be agreed with Claude | — | code |
 

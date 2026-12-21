@@ -6,7 +6,6 @@ Read this first if you are an AI assistant (Claude, ChatGPT or another) joining 
 
 Repository: https://github.com/gilr128/living-wallpaper (public).
 
-
 A Windows 11 live wallpaper of a painterly pastoral valley (original pastoral countryside + Swiss Alps: one riverside cottage, path, dramatic mountains,
 central oak, meadow and independently animated farm animals). It follows the real time, sun and moon (Jerusalem), live weather (Open-Meteo) and seasons.
 It runs in Lively Wallpaper and is rendered with PixiJS v8 on WebGL2. It must stay light, because the owner runs SolidWorks.

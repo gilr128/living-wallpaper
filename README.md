@@ -7,7 +7,7 @@ A living desktop wallpaper for Windows 11: a painterly pastoral valley (Tolkien-
 that follows the real time of day, sun and moon, live weather and the seasons. It runs inside
 [Lively Wallpaper](https://github.com/rocksdanister/lively) and is rendered with [PixiJS](https://pixijs.com) (WebGL2).
 
-**Status:** M0, the feasibility spike. Architecture approved 2026-12-20. Nothing user-facing yet.
+**Status:** M0, the feasibility spike, running on the approved cottage reference (`art/reference/`). Architecture approved 2026-12-20. Nothing user-facing yet.
 See [docs/PROGRESS_LOG.md](docs/PROGRESS_LOG.md).
 
 ## How it works (one paragraph)
@@ -27,14 +27,15 @@ masks, so art can be replaced without touching code. Details: [docs/ARCHITECTURE
 
 To open it in a desktop browser instead: serve the folder (`python3 -m http.server` in `spikes/m0/lively`) and open
 `http://localhost:8000/?fps=30&layers=10`. Query options: `fps`, `renderer=webgl|webgpu`, `res`, `layers`, `cache=0|1`,
-`grade=0|1`, `particles`.
+`grade=0|1`, `particles`, `smoke=auto|on|off`, `animals`.
 
 ## Repository layout
 
 ```
 docs/            architecture, decisions, asset spec, art brief, progress log, AI handoff
 spikes/m0/       throwaway feasibility test (Lively package, placeholder art)
-tools/           placeholder generator, layer embedder, zip builder
+art/reference/   approved master reference painting (style and placement only)
+tools/           test-layer cutter, placeholder generator, layer embedder, zip builder
 src/, scenes/    arrive in M1 (see docs/ARCHITECTURE.md for the planned structure)
 ```
 

@@ -4,6 +4,10 @@ Newest first.
 
 ## 2026-12-21
 
+- Claude reviewed the selected reference for layer separation (docs/REFERENCE_REVIEW.md). Verdict: usable as the M5 master. Proposed D15 (keep the painted light, grade only) and D16 (animal poses + procedural motion), both waiting for Gil's approval.
+- M0 spike updated to the approved scene: 10 test layers cut from the reference (tools/make_test_layers.py), procedural chimney smoke below 15 °C with wind drift (D14), 5 or 12 placeholder animals wandering in a meadow polygon with depth scale and y-sorting (D13), and a weather refresh every 15 min. The mill wheel was removed. Tested in headless Chrome: works, and smoke fades in over about 20 s.
+- Fixed markdown tables in DECISIONS.md and ASSET_SPEC.md (blank lines had split them).
+
 - Gil selected the revised cottage/stream/oak composition with dramatic nearby and distant mountains, a path and farm animals (cow, sheep, hen; no pig). ChatGPT updated art brief, asset specification, handoff and decisions D12–D14.
 - Smoke must be procedural below 15 °C; remove it from the reference. ChatGPT removed the smoke from the selected reference and saved it to `art/reference/alpine-cottage-master-reference.png` (1670×941 PNG). This is a reference with animals, not a clean plate; Claude's separation review remains pending. Production layer extraction and sprite work remain deferred until M5.
 - M0 performance testing on Gil's laptop remains pending; existing spike and software architecture unchanged.
