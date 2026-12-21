@@ -97,10 +97,10 @@ async function boot() {
     const t = performance.now() / 1000;
     world.update(dt);
     const flash = fx.flash * world.shown.storm;
-    const light = computeLighting(world.astro, world.shown, flash);
+    const light = computeLighting(world.astro, world.shown, flash, { wetness: world.wetness });
     sky.update(world, light);
     clouds.update(world, light, dt, config.animation);
-    painted.update(world, light);
+    painted.update(world, light, t, config.animation);
     fx.update(world, light, dt, config.animation, t);
     frames++;
     if (t * 1000 - fpsT0 >= 1000) { fps = (frames * 1000) / (t * 1000 - fpsT0); frames = 0; fpsT0 = t * 1000; }

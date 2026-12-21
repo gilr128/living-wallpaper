@@ -1,16 +1,66 @@
 {
   "name": "shire-valley",
-  "note": "M1 test scene: the approved reference with the sky cut out. Production layers replace it in M5.",
-  "canvas": [2816, 1584],
-  "visible": [2560, 1440],
+  "note": "M1/M2 test scene: the approved reference with the sky cut out, plus test sway and snow layers. Production layers replace these in M5.",
+  "canvas": [
+    2816,
+    1584
+  ],
+  "visible": [
+    2560,
+    1440
+  ],
   "horizonY": 900,
   "viewAzimuth": 180,
   "fovDeg": 110,
   "layers": [
-    { "id": "terrain", "file": "assets/test/terrain.webp" },
-    { "id": "windows", "file": "assets/test/window_mask.webp", "type": "emissive", "color": "#ffb45a" }
+    {
+      "id": "terrain",
+      "file": "assets/test/terrain.webp"
+    },
+    {
+      "id": "oak",
+      "file": "assets/test/oak_sway.webp",
+      "type": "sway",
+      "amp": 1.0,
+      "freq": 0.9,
+      "wave": 0.004,
+      "x": 1103,
+      "y": 537
+    },
+    {
+      "id": "grass",
+      "file": "assets/test/grass_sway.webp",
+      "type": "sway",
+      "amp": 1.4,
+      "freq": 1.8,
+      "wave": 0.025,
+      "snowDamp": true,
+      "x": 0,
+      "y": 1224
+    },
+    {
+      "id": "snow-light",
+      "file": "assets/test/snow_light.webp",
+      "type": "snow",
+      "stage": "light"
+    },
+    {
+      "id": "snow-full",
+      "file": "assets/test/snow_full.webp",
+      "type": "snow",
+      "stage": "full"
+    },
+    {
+      "id": "windows",
+      "file": "assets/test/window_mask.webp",
+      "type": "emissive",
+      "color": "#ffb45a"
+    }
   ],
   "anchors": {
-    "chimney": [665, 672]
+    "chimney": [
+      665,
+      672
+    ]
   }
 }

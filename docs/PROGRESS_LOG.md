@@ -2,6 +2,18 @@
 
 Newest first.
 
+## 2026-12-21 (M2: weather depth)
+
+- CI: `.github/workflows/build.yml` installs, tests and packages on every push. The Lively zip is attached to each run (Actions tab), and `v*` tags publish a Release. Gil no longer needs Node.js to get a build.
+- Ground model (src/sources/surface.js, tested): snow cover builds while snow falls at or below +1 °C (full after ~5 cm) and melts at 4% per degree-hour plus rain-on-snow. Wetness rises in rain within ~10 min and dries in ~2 h (faster when warm). Saved every minute; discarded if older than 3 days.
+- Snow on the ground: two overlay stages (light dusting, full cover) faded by the cover value. Test masks come from vegetation, roof and rock detection on the reference; the oak is excluded until its winter variant (M4).
+- Wind on vegetation: GLSL sway shader pinned at the bottom, with amplitude from wind + slow gusts (Open-Meteo `wind_gusts_10m`). Grass stiffens under snow. Test layers: the oak canopy and the foreground grass, cropped so the shader runs only where things move. Verified with frame differences: oak and grass move, mountains are pixel-identical.
+- Fog: drifting, horizontally tileable fog banks that move with the wind, over the existing valley fog.
+- Wet look: wet ground is slightly darker and more saturated.
+- Settings: "Snow on the ground" override (from weather / none / light / full); URL `snowcover=0..1`.
+- 25 unit tests pass. Screenshots checked: full snow, light dusting, fog, storm. Version 0.2.0.
+- Still not verified: live Open-Meteo (sandbox), real hardware, Lively. Visual tuning (dusting pattern, sway strength, night brightness) needs Gil's eye on his screen.
+
 ## 2026-12-21 (M1 scaffold)
 
 - Gil decided D15 (neutralise painted light in M5) and D16 (animal poses + procedural motion). Also recorded D17–D19.

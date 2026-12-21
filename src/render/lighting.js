@@ -32,8 +32,9 @@ function skyAt(alt) {
  * @param {object} astro  from computeAstro
  * @param {object} w      displayed weather (cloud, rain, snow, fog, storm 0..1 / mm/h)
  * @param {number} flash  lightning flash 0..1
+ * @param {object} surface  { wetness 0..1 }
  */
-export function computeLighting(astro, w, flash = 0) {
+export function computeLighting(astro, w, flash = 0, surface = { wetness: 0 }) {
   const d = astro.daylight, g = astro.golden * d, m = astro.moonlight;
   const cloud = clamp01(w.cloud), storm = clamp01(w.storm), fog = clamp01(w.fog);
   const precip = clamp01(w.rain / 6 + w.snow / 2);
@@ -58,7 +59,10 @@ export function computeLighting(astro, w, flash = 0) {
   tint = mix3(tint, [0.62, 0.72, 1.0], 1 - d);                   // night: cool moonlight
   tint = mix3(tint, [1.08, 0.86, 0.72], g * 0.8 * (1 - cloud));  // dawn and dusk: warm
   tint = mix3(tint, [0.96, 0.98, 1.03], cloud * 0.6 * d);        // overcast: slightly cool and flat
-  const saturation = lerp(0.35, 1.0, d) * (1 - 0.25 * cloud) * (1 - 0.15 * fog);
+  // wet ground and foliage look darker and richer
+  const wet = clamp01(surface.wetness);
+  exposure *= 1 - 0.08 * wet;
+  const saturation = lerp(0.35, 1.0, d) * (1 - 0.25 * cloud) * (1 - 0.15 * fog) * (1 + 0.12 * wet);
 
   // clouds and fog take the colour of the light
   const cloudTint = mix3(mix3([255, 255, 255], horizon, 0.35), zenith, 0.25).map((c) => Math.min(255, c * 1.15));

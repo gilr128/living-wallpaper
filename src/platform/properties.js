@@ -47,6 +47,9 @@ export const PROPERTIES = [
   { key: 'seasonOverride', type: 'dropdown', text: 'Season', value: 0,
     items: ['From date', 'Spring', 'Summer', 'Autumn', 'Winter'],
     apply: (c, v) => { c.seasonOverride = ['auto', 'spring', 'summer', 'autumn', 'winter'][v] ?? 'auto'; } },
+  { key: 'snowOverride', type: 'dropdown', text: 'Snow on the ground', value: 0,
+    items: ['From weather', 'None', 'Light dusting', 'Full cover'],
+    apply: (c, v) => { c.snowOverride = ['auto', 0, 0.35, 1][v] ?? 'auto'; } },
   { key: 'overlay', type: 'checkbox', text: 'Show debug overlay', value: false,
     apply: (c, v) => { c.overlay = !!v; } },
 ];

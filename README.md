@@ -7,7 +7,7 @@ A living desktop wallpaper for Windows 11: a painterly pastoral valley (Tolkien-
 that follows the real time of day, sun and moon, live weather and the seasons. It runs inside
 [Lively Wallpaper](https://github.com/rocksdanister/lively) and is rendered with [PixiJS](https://pixijs.com) (WebGL2).
 
-**Status:** M1 scaffold running on test art cut from the approved reference: real sun, moon, lunar phase, sky, lighting, window lights, live weather (rain, snow, fog, storms, clouds), Lively settings and a debug overlay. M0 laptop measurements are still pending. See [docs/PROGRESS_LOG.md](docs/PROGRESS_LOG.md).
+**Status:** M2 (weather depth) on test art cut from the approved reference: real sun, moon, lunar phase, sky, lighting, window lights, live weather (rain, snow, fog, storms, clouds, gusts), snow cover that builds and melts, wet ground, wind-moved oak and grass, Lively settings and a debug overlay. M0 laptop measurements are still pending. See [docs/PROGRESS_LOG.md](docs/PROGRESS_LOG.md).
 See [docs/PROGRESS_LOG.md](docs/PROGRESS_LOG.md).
 
 ## How it works (one paragraph)
@@ -17,12 +17,15 @@ lunar phase, smoothed weather, season, snow cover) → **renderer** (layered pai
 Each art layer is painted once in neutral daylight. Time, weather and season are applied in code through grayscale
 masks, so art can be replaced without touching code. Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Install the wallpaper (M1 build)
+## Install the wallpaper
+
+Get the zip from the latest run under the repo's **Actions** tab (artifact "LivingWallpaper-lively-zip"), from a Release, or from `npm run package`.
+
 
 1. Install Lively Wallpaper 2.2 or newer (Microsoft Store or GitHub).
-2. Drag `LivingWallpaper-<version>.zip` (from `npm run package`, or the one sent in chat) onto the Lively window.
+2. Drag `LivingWallpaper-<version>.zip` onto the Lively window.
 3. Customise it in Lively: location, weather source (your location or the Alpine twin), FPS, quality, and the test
-   overrides (time-lapse, weather, season, debug overlay).
+   overrides (time-lapse, weather, season, snow on the ground, debug overlay).
 
 ## Develop
 
@@ -36,7 +39,7 @@ npm run package    # build + dist-zip/LivingWallpaper-<version>.zip for Lively
 ```
 
 URL options in a browser: `hour=6.5`, `time=lapse&speed=600`, `weather=clear|partly|overcast|rain|heavyRain|snow|fog|storm`,
-`season=spring|summer|autumn|winter`, `source=alpine`, `lat=..&lon=..`, `fps`, `quality=high|medium|low`, `overlay=1`.
+`season=spring|summer|autumn|winter`, `snowcover=0..1`, `source=alpine`, `lat=..&lon=..`, `fps`, `quality=high|medium|low`, `overlay=1`.
 
 ## Try the M0 spike
 

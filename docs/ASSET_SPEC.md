@@ -16,6 +16,13 @@ Applies from M5. Until then the engine runs on generated placeholders (`tools/ma
 
 The selected reference replaces the original village/mill composition with one riverside cottage, a footpath, a dominant nearby rocky mountain, sharp distant Alpine peaks, and a large central oak on the opposite bank. The oak must remain below the peaks. The meadow contains a cow, three sheep and a hen; no pig. The reference may show animals, but the production clean plate must contain no animals, smoke or other dynamic effects. Existing neutral-lighting rules still apply to production; correct any baked-in cast shadows or strong river highlights during the M5 layer/mask work.
 
+## How the engine uses layers (scene.json)
+
+- `image`: static painted layer (full canvas, or cropped with an `x`, `y` offset).
+- `sway`: vegetation moved by the wind, pinned at its bottom edge. Deliver trees and the grass strip as separate sprites so only they move.
+- `snow`: the build derives two overlay stages (light dusting, full cover) from each layer's grayscale snow mask. Paint the mask as "how readily snow settles here" (white = first to whiten: upward-facing grass, roofs, rock ledges; black = never: water, walls, undersides).
+- `emissive`: window glow mask, added on top at dusk.
+
 ## Layers
 
 | # | Layer | Content | Size / alpha | Masks | Animation |

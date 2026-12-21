@@ -32,6 +32,7 @@ export class Overlay {
       `Weather     from ${place.name}: ${weather.status}${c.weatherOverride !== 'live' ? `   OVERRIDE ${c.weatherOverride}` : ''}`,
       `  target    cloud ${Math.round(t.cloud * 100)}%  rain ${f1(t.rain)} mm/h  snow ${f1(t.snow)} cm/h  fog ${Math.round(t.fog * 100)}%  wind ${Math.round(t.wind)} km/h from ${Math.round(t.windDir)}  ${f1(t.tempC)} C`,
       `  shown     cloud ${Math.round(w.cloud * 100)}%  rain ${f1(w.rain)} mm/h  snow ${f1(w.snow)} cm/h  fog ${Math.round(w.fog * 100)}%  wind ${Math.round(w.wind)} km/h`,
+      `Ground      snow cover ${Math.round(s.snowCover * 100)}%${c.snowOverride !== 'auto' ? ' (override)' : ''}  wetness ${Math.round(s.wetness * 100)}%   gusts ${Math.round(w.gust)} km/h`,
       `Render      ${rendererName}, ${f1(fps)} fps (cap ${c.fps}), quality ${c.quality}${paused ? '  PAUSED' : ''}`,
       `Assets      fetch ${loadStats.A}, img ${loadStats.B}, embedded ${loadStats.C}, failed ${loadStats.failed}`,
       `Lively      ${lively.inLively ? `yes, ${lively.propertyCalls} settings, ${lively.pauseEvents} pause events` : 'not detected (browser)'}`,

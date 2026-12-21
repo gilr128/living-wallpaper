@@ -7,18 +7,18 @@ const STALE_MS = 3 * 60 * 60 * 1000;          // older than this: relax toward f
 const CACHE_KEY = 'lw.weather.v1';
 
 /** Fair-weather defaults, used before any data and when the cache is stale. */
-export const FAIR = { cloud: 0.3, rain: 0, snow: 0, fog: 0, storm: 0, wind: 8, windDir: 270, tempC: 18 };
+export const FAIR = { cloud: 0.3, rain: 0, snow: 0, fog: 0, storm: 0, wind: 8, gust: 14, windDir: 270, tempC: 18 };
 
 /** Manual overrides for testing. */
 export const PRESETS = {
-  clear: { cloud: 0, rain: 0, snow: 0, fog: 0, storm: 0, wind: 5, windDir: 270, tempC: 20 },
-  partly: { cloud: 0.45, rain: 0, snow: 0, fog: 0, storm: 0, wind: 10, windDir: 270, tempC: 17 },
-  overcast: { cloud: 1, rain: 0, snow: 0, fog: 0.1, storm: 0, wind: 12, windDir: 250, tempC: 13 },
-  rain: { cloud: 0.95, rain: 2, snow: 0, fog: 0.15, storm: 0, wind: 18, windDir: 240, tempC: 11 },
-  heavyRain: { cloud: 1, rain: 9, snow: 0, fog: 0.25, storm: 0, wind: 30, windDir: 230, tempC: 10 },
-  snow: { cloud: 1, rain: 0, snow: 1.5, fog: 0.2, storm: 0, wind: 10, windDir: 300, tempC: -2 },
-  fog: { cloud: 0.7, rain: 0, snow: 0, fog: 1, storm: 0, wind: 3, windDir: 270, tempC: 8 },
-  storm: { cloud: 1, rain: 12, snow: 0, fog: 0.2, storm: 1, wind: 45, windDir: 240, tempC: 14 },
+  clear: { cloud: 0, rain: 0, snow: 0, fog: 0, storm: 0, wind: 5, gust: 8, windDir: 270, tempC: 20 },
+  partly: { cloud: 0.45, rain: 0, snow: 0, fog: 0, storm: 0, wind: 10, gust: 17, windDir: 270, tempC: 17 },
+  overcast: { cloud: 1, rain: 0, snow: 0, fog: 0.1, storm: 0, wind: 12, gust: 20, windDir: 250, tempC: 13 },
+  rain: { cloud: 0.95, rain: 2, snow: 0, fog: 0.15, storm: 0, wind: 18, gust: 31, windDir: 240, tempC: 11 },
+  heavyRain: { cloud: 1, rain: 9, snow: 0, fog: 0.25, storm: 0, wind: 30, gust: 51, windDir: 230, tempC: 10 },
+  snow: { cloud: 1, rain: 0, snow: 1.5, fog: 0.2, storm: 0, wind: 10, gust: 17, windDir: 300, tempC: -2 },
+  fog: { cloud: 0.7, rain: 0, snow: 0, fog: 1, storm: 0, wind: 3, gust: 5, windDir: 270, tempC: 8 },
+  storm: { cloud: 1, rain: 12, snow: 0, fog: 0.2, storm: 1, wind: 45, gust: 76, windDir: 240, tempC: 14 },
 };
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
@@ -26,9 +26,9 @@ const lerp = (a, b, t) => a + (b - a) * t;
 
 export function buildUrl(lat, lon) {
   const cur = 'temperature_2m,precipitation,rain,showers,snowfall,weather_code,cloud_cover,'
-    + 'wind_speed_10m,wind_direction_10m,visibility';
+    + 'wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility';
   const hourly = 'temperature_2m,precipitation,rain,showers,snowfall,weather_code,cloud_cover,'
-    + 'wind_speed_10m,wind_direction_10m,visibility';
+    + 'wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility';
   return `${API}?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current=${cur}`
     + `&hourly=${hourly}&forecast_hours=6&timezone=GMT`;
 }
@@ -48,6 +48,7 @@ export function mapRecord(r) {
     fog,
     storm: code >= 95 ? 1 : 0,
     wind: r.wind_speed_10m ?? 0,                              // km/h
+    gust: r.wind_gusts_10m ?? (r.wind_speed_10m ?? 0) * 1.5,   // km/h
     windDir: r.wind_direction_10m ?? 270,                     // deg the wind blows FROM
     tempC: r.temperature_2m ?? 15,
   };
@@ -58,7 +59,7 @@ export function blend(a, b, t) {
   let d = ((b.windDir - a.windDir + 540) % 360) - 180;
   return {
     cloud: lerp(a.cloud, b.cloud, t), rain: lerp(a.rain, b.rain, t), snow: lerp(a.snow, b.snow, t),
-    fog: lerp(a.fog, b.fog, t), storm: lerp(a.storm, b.storm, t), wind: lerp(a.wind, b.wind, t),
+    fog: lerp(a.fog, b.fog, t), storm: lerp(a.storm, b.storm, t), wind: lerp(a.wind, b.wind, t), gust: lerp(a.gust, b.gust, t),
     windDir: (a.windDir + d * t + 360) % 360, tempC: lerp(a.tempC, b.tempC, t),
   };
 }

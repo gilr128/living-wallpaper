@@ -39,14 +39,16 @@ src/
   core/worldState.js   astro + season + eased weather: the only thing layers read
   sources/astro.js     SunCalc: sun/moon position, phase, daylight, twilight
   sources/season.js    season weights from the date (gradual blends)
-  sources/weather.js   Open-Meteo fetch, cache, back-off, stale relax, forecast lean, presets
+  sources/weather.js   Open-Meteo fetch, cache, back-off, stale relax, forecast lean, presets, gusts
+  sources/surface.js   snow cover and wetness: build-up and decay model, persistence
   render/lighting.js   state -> sky colours, grade (tint/exposure/saturation), window glow (pure, tested)
   render/gradeFilter.js  GLSL colour grade (ColorMatrix fallback on WebGPU)
   render/loader.js     texture loading: fetch, <img>, embedded data URL
+  render/swayFilter.js GLSL wind sway, pinned at the bottom
   layers/sky.js        gradient, stars, sun, moon with real phase
   layers/clouds.js     placeholder clouds + overcast deck, wind drift
-  layers/scene.js      painted layers from scene.json, graded; emissive window layer
-  layers/weatherFx.js  rain, snow, fog, lightning
+  layers/scene.js      scene.json layers: image, sway (wind), snow (light/full stage), emissive (windows)
+  layers/weatherFx.js  rain, snow, valley fog + drifting fog banks, lightning
   platform/properties.js  every Lively setting (generates LivelyProperties.json)
   platform/lively.js   Lively hooks: settings, pause
   debug/overlay.js     debug overlay

@@ -16,6 +16,7 @@ export function createConfig() {
     fixedHour: 12,
     weatherOverride: 'live',
     seasonOverride: 'auto',
+    snowOverride: 'auto',           // 'auto' | number 0..1
     overlay: false,
     renderer: 'webgl',
   };
@@ -34,6 +35,7 @@ export function applyUrlParams(config, search) {
   if (q.has('hour')) { config.timeMode = 'fixed'; config.fixedHour = Number(q.get('hour')); }
   if (q.has('weather')) config.weatherOverride = q.get('weather');
   if (q.has('season')) config.seasonOverride = q.get('season');
+  if (q.has('snowcover')) config.snowOverride = Number(q.get('snowcover'));
   if (q.has('source')) config.weatherSource = q.get('source');
   if (q.has('overlay')) config.overlay = q.get('overlay') !== '0';
   if (q.has('renderer')) config.renderer = q.get('renderer');

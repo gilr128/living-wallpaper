@@ -92,3 +92,68 @@ cv2.imwrite(str(Path("/tmp/sky_cut_preview.jpg")), cv2.resize(prev, (835, 470)),
 print("sky fraction %.1f%%" % (100 * (sky > 0).mean()))
 for p in sorted(out.glob("*.webp")):
     print(p.name, p.stat().st_size // 1024, "KB")
+
+# ---------------------------------------------------------------------------------------------
+# M2 test art: snow stages, and the oak canopy + foreground grass as separate sway layers.
+# Still test art: production masks and tree sprites are painted in M5.
+# ---------------------------------------------------------------------------------------------
+hsv = cv2.cvtColor(ref, cv2.COLOR_BGR2HSV).astype(np.float32)
+H_, S_, V_ = hsv[..., 0] * 2, hsv[..., 1] / 255, hsv[..., 2] / 255          # hue in degrees
+green = ((H_ > 40) & (H_ < 150) & (S_ > 0.22)).astype(np.float32)        # grass, trees, forest
+roof = np.zeros((h, w), np.float32)
+cv2.fillPoly(roof, [np.array([(40, 590), (115, 545), (205, 425), (370, 445), (530, 575), (530, 582), (40, 594)], np.int32)], 1.0)
+roof *= (S_ < 0.25).astype(np.float32)                                      # slate is grey; walls are warm
+rock = ((S_ < 0.18) & (V_ > 0.55)).astype(np.float32) * 0.6                  # pale rock tops take some snow
+oak = np.zeros((h, w), np.float32)
+cv2.ellipse(oak, (1010, 470), (350, 140), 0, 0, 360, 1.0, -1)
+oak = cv2.GaussianBlur(oak, (0, 0), 12)
+
+rng = np.random.default_rng(3)
+noise = sum(cv2.resize(rng.random((h // k + 1, w // k + 1)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC) * a
+            for k, a in ((64, 0.5), (16, 0.3), (4, 0.2)))
+noise = (noise - noise.min()) / (noise.max() - noise.min())
+ground = np.clip(np.maximum(np.maximum(green, roof), rock), 0, 1) * (1 - oak) * (alpha / 255.0)
+ground = cv2.GaussianBlur(ground, (0, 0), 1.2)
+value = ground * (0.55 + 0.45 * noise)
+light_a = np.clip((value - 0.74) / 0.1, 0, 1) * 0.85   # dusting: only the most exposed patches, never opaque
+full_a = np.clip((value - 0.2) / 0.15, 0, 1)          # full cover
+
+lum = cv2.cvtColor(ref, cv2.COLOR_BGR2GRAY).astype(np.float32)
+snow_rgb = np.dstack([0.78 * c + 0.22 * lum for c in (250, 246, 242)])  # BGR: white with a hint of painted shading
+for name, a in (("snow_light", light_a), ("snow_full", full_a)):
+    img = np.dstack([snow_rgb, a * 255]).clip(0, 255).astype(np.uint8)
+    rgb_c = to_canvas(np.ascontiguousarray(img[..., :3]), cv2.INTER_LINEAR)
+    a_c = to_canvas(np.ascontiguousarray(img[..., 3]), cv2.INTER_LINEAR)
+    cv2.imwrite(str(out / f"{name}.webp"), np.dstack([rgb_c, a_c]), [cv2.IMWRITE_WEBP_QUALITY, 80])
+
+# sway layers: same pixels as the terrain, so a few pixels of motion read as leaves and grass moving
+oak_a = cv2.GaussianBlur(np.where(oak > 0.5, 1.0, 0.0).astype(np.float32), (0, 0), 8) * (alpha / 255.0)
+grass_band = np.clip((np.arange(h)[:, None] - 760) / 40, 0, 1).astype(np.float32) * np.ones((1, w), np.float32)
+grass_a = cv2.GaussianBlur(green * grass_band, (0, 0), 1.5) * (alpha / 255.0)
+# cropped to their content, so the sway shader only runs over the pixels that move;
+# the crop offset (canvas px) is written into scene.json as the layer's x, y
+import json
+scene_path = out.parent.parent / "scene.json"
+scene = json.loads(scene_path.read_text()) if scene_path.exists() else None
+for name, a in (("oak_sway", oak_a), ("grass_sway", grass_a)):
+    a_c = to_canvas((a * 255).clip(0, 255).astype(np.uint8), cv2.INTER_LINEAR)
+    ys, xs = np.nonzero(a_c > 2)
+    pad = 12
+    x0, y0 = max(0, xs.min() - pad), max(0, ys.min() - pad)
+    x1, y1 = min(REF_W, xs.max() + pad + 1), min(REF_H, ys.max() + pad + 1)
+    img = cv2.cvtColor(rgb, cv2.COLOR_BGR2BGRA)
+    img[:, :, 3] = a_c
+    cv2.imwrite(str(out / f"{name}.webp"), img[y0:y1, x0:x1], [cv2.IMWRITE_WEBP_QUALITY, 85])
+    print(f"{name}: offset ({x0}, {y0}) size {x1 - x0}x{y1 - y0}")
+    if scene:
+        for layer in scene["layers"]:
+            if layer["file"].endswith(f"{name}.webp"):
+                layer["x"], layer["y"] = int(x0), int(y0)
+if scene:
+    scene_path.write_text(json.dumps(scene, indent=2) + "\n")
+
+prev = ref.copy().astype(np.float32)
+prev = prev * (1 - full_a[..., None]) + np.array([255, 120, 0], np.float32) * full_a[..., None]
+cv2.imwrite("/tmp/snow_preview.jpg", cv2.resize(prev.clip(0, 255).astype(np.uint8), (835, 470)))
+for p in sorted(out.glob("*.webp")):
+    print(p.name, p.stat().st_size // 1024, "KB")

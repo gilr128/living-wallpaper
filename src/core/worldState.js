@@ -3,8 +3,9 @@ import { computeAstro } from '../sources/astro.js';
 import { seasonWeights } from '../sources/season.js';
 import { PRESETS, FAIR } from '../sources/weather.js';
 import { weatherLocation } from './config.js';
+import { stepSurface, loadSurface, saveSurface } from '../sources/surface.js';
 
-const WEATHER_KEYS = ['cloud', 'rain', 'snow', 'fog', 'storm', 'wind', 'tempC'];
+const WEATHER_KEYS = ['cloud', 'rain', 'snow', 'fog', 'storm', 'wind', 'gust', 'tempC'];
 const TAU_LIVE = 600;      // scene seconds: weather changes take ~10 min to settle
 const TAU_OVERRIDE = 3;    // manual overrides settle in a few seconds
 
@@ -14,7 +15,7 @@ export function ease(cur, target, dt, tau) {
 }
 
 export class WorldState {
-  constructor(config, clock, weatherSource) {
+  constructor(config, clock, weatherSource, storage = safeStorage()) {
     this.config = config;
     this.clock = clock;
     this.weather = weatherSource;
@@ -23,7 +24,9 @@ export class WorldState {
     this.season = seasonWeights(this.time, config.seasonOverride);
     this.target = { ...FAIR };
     this.shown = { ...FAIR };          // displayed (smoothed) weather
-    this.snowCover = 0;                // M2: accumulation model
+    this.storage = storage;
+    this.surface = loadSurface(storage);   // snow cover and wetness: build up and decay over hours
+    this.lastSave = 0;
     this.lastAstroAt = 0;
     this.lastOverride = config.weatherOverride;
   }
@@ -56,9 +59,29 @@ export class WorldState {
     // wind direction eases along the shorter arc
     const d = ((this.target.windDir - this.shown.windDir + 540) % 360) - 180;
     this.shown.windDir = (this.shown.windDir + d * (1 - Math.exp(-dtScene / t)) + 360) % 360;
+
+    // ground: integrate snow cover and wetness in scene hours; save once a minute
+    this.surface = stepSurface(this.surface, this.shown, dtScene / 3600);
+    if (nowReal - this.lastSave > 60000) { saveSurface(this.storage, this.surface); this.lastSave = nowReal; }
+  }
+
+  /** Snow cover as displayed: the model, or the test override. */
+  get snowCover() {
+    const o = this.config.snowOverride;
+    return o === 'auto' ? this.surface.snowCover : o;
+  }
+
+  get wetness() {
+    return this.surface.wetness;
   }
 
   get weatherPlace() {
     return weatherLocation(this.config);
   }
+}
+
+function safeStorage() {
+  try { if (typeof localStorage !== 'undefined') return localStorage; } catch (e) { /* blocked */ }
+  const m = new Map();
+  return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) };
 }
